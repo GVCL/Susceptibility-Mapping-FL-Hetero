@@ -3,13 +3,16 @@ numpy
 pandas
 scipy
 matplotlib
+seaborn
+statsmodels
+pyyaml
 
 # Geospatial
 geopandas
 shapely
 rasterio
 
-# Spatial statistics (used in src/05_spatial_analysis)
+# Spatial statistics (used in src/evaluation)
 libpysal
 esda
 mapclassify
@@ -17,7 +20,8 @@ mapclassify
 # Modeling
 scikit-learn
 scikit-optimize
+xgboost
 joblib
 
-# Parallelism (used for grid/point-level factor extraction and prediction)
+# Parallelism (used for grid-level prediction)
 dask[distributed]

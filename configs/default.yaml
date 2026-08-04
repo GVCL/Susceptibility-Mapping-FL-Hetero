@@ -1,0 +1,71 @@
+# Default configuration for the susceptibility-mapping pipeline.
+#
+# Copy this file (e.g. to configs/local.yaml) and point a stage's
+# --config argument at it to run against your own data layout without
+# touching any source files.
+
+preprocessing:
+  # Root folders following the ./data/factors/<stage>/<hazard>/... layout
+  # documented in the README.
+  raw_factor_root: "./data/factors/raw/hazard_a/Raw"
+  improved_factor_root: "./data/factors/improved/hazard_a"
+  nan_filled_factor_root: "./data/factors/nan_filled/hazard_a"
+  boundary_shapefile: "./data/boundary/study_area_boundary.shp"
+
+partitioning:
+  zone_root: "./data/zones"
+  grid_shapefile: "./data/grids/grid_cells.shp"
+  points_shapefile: "./outputs/points_with_factors/merged_points_with_factors.shp"
+  output_dir: "./outputs/selected_grids"
+  # Scoring weights: balance between classes vs. total point volume per cluster.
+  balance_weight: 0.5
+  volume_weight: 0.5
+
+feature_selection:
+  points_shapefile: "./data/points/merged_points_with_factors.shp"
+  output_dir: "./outputs/feature_selection"
+  correlation_threshold: 0.9
+  correlation_method: "pearson"
+  vif_threshold: 10.0
+  # Columns/prefixes excluded from correlation and VIF analysis (identifiers
+  # and one-hot encoded categorical dummies are not meaningful there).
+  columns_to_exclude: ["id", "VH"]
+  categorical_prefixes: ["SoilType", "Litho", "FlowDir", "LULC"]
+  # Used to label outputs (and to build intermediate filenames read by later
+  # feature-selection stages) when a zone shapefile has no "ESZ_NAME" field.
+  default_zone_label: "ESZ"
+  top_features: 50
+  top_feature_groups: 11
+
+modeling:
+  grid_shapefile: "./data/grids/grid_cells.shp"
+  points_shapefile: "./outputs/points_with_factors/merged_points_with_factors.shp"
+  model_output_dir: "./outputs/models"
+  random_forest_param_grid:
+    n_estimators: [100, 200, 300]
+    max_depth: [null, 10, 20, 30]
+    min_samples_split: [2, 5, 10]
+    min_samples_leaf: [1, 2, 4]
+    bootstrap: [true, false]
+  cross_validation_folds: 5
+  bayesian_search_iterations: 20
+  # Untuned model fit before hyperparameter search, purely as a sanity-check
+  # baseline to compare the tuned model against.
+  baseline_n_estimators: 200
+
+inference:
+  grid_shapefile: "./data/grids/grid_cells.shp"
+  output_raster_resolution_m: 30
+  default_output_subfolder: "predictions"
+  # Number of Dask chunks (and worker processes) each grid's points are split into.
+  dask_workers: 3
+
+postprocessing:
+  experiment_raster_root: "./outputs/rasters_grids_combined"
+  grid_raster_root: "./outputs/grids_with_factors"
+
+evaluation:
+  target_resolution_m: 1000.0
+  nodata_value: -9999.0
+  permutations: 999
+  significance_level: 0.05
