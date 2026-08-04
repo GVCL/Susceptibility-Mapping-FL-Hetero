@@ -68,13 +68,10 @@ python normalize_and_onehotencode.py
 
 Most scripts either prompt for inputs via `input()` or expect you to edit the `# User Inputs` / `# CONFIG` block near the top before running.
 
-## Known issues (carried over as-is from the original code)
+## Notes on the original code
 
-These were not fixed, to keep this an honest copy of the code actually used for the paper's results:
-
-- `src/03_grid_separation/GridsSeparation.py` has an indentation inconsistency (everything after the `os.makedirs` call is indented one level with no enclosing block) — fix the indentation before running.
-- `src/02_factor_extraction/RasterWisePoint.py` imports `fill_nulls_nearest_euclidean_gdf` from `NNIAfterNorm.py`, but that function is commented out there. Uncomment it in `NNIAfterNorm.py`, or point the import at `fill_nulls_cKDTree_gdf` instead, before running this script.
-- Several scripts (`gridselect.py`, `train_model.py`, `prediction.py`, combine scripts) are interactive — designed for one-off runs against a specific machine's folder layout, not unattended/batch use.
+- Several scripts (`gridselect.py`, `train_model.py`, `prediction.py`, combine scripts) are interactive — designed for one-off runs against a specific machine's folder layout via `input()` prompts, not unattended/batch use. This is left as-is, matching how the pipeline was actually run for the paper.
+- Two small bugs present in the original code have been fixed in this copy: an indentation error in `GridsSeparation.py` that made the whole script fail to parse, and a missing `fill_nulls_nearest_euclidean_gdf` function in `NNIAfterNorm.py` that `RasterWisePoint.py` depends on (it existed only as a commented-out block in the original).
 
 ## Excluded
 

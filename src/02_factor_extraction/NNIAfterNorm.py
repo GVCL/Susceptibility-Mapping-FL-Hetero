@@ -31,28 +31,26 @@ def fill_nulls_cKDTree_gdf(gdf):
 
 
 #################################EUCLIDEAN##########################
-# import geopandas as gpd
-# import numpy as np
 
-# def fill_nulls_nearest_euclidean_gdf(gdf):
-#     factor_cols = gdf.select_dtypes(include=[np.number]).columns.tolist()
-#     coords = np.array([[geom.x, geom.y] for geom in gdf.geometry])
+def fill_nulls_nearest_euclidean_gdf(gdf):
+    factor_cols = gdf.select_dtypes(include=[np.number]).columns.tolist()
+    coords = np.array([[geom.x, geom.y] for geom in gdf.geometry])
 
-#     # Loop over each numeric fieldclear
-#     for field in factor_cols:
-#         null_mask = gdf[field].isna()
-#         valid_mask = ~null_mask
-#         print(f"Processing field: {field} → {null_mask.sum()} nulls")
+    # Loop over each numeric field
+    for field in factor_cols:
+        null_mask = gdf[field].isna()
+        valid_mask = ~null_mask
+        print(f"Processing field: {field} → {null_mask.sum()} nulls")
 
-#         valid_coords = coords[valid_mask]
-#         valid_values = gdf.loc[valid_mask, field].values
-#         for idx in gdf[null_mask].index:
-#             dists = np.linalg.norm(valid_coords - coords[idx], axis=1)
-#             gdf.at[idx, field] = valid_values[np.argmin(dists)]
+        valid_coords = coords[valid_mask]
+        valid_values = gdf.loc[valid_mask, field].values
+        for idx in gdf[null_mask].index:
+            dists = np.linalg.norm(valid_coords - coords[idx], axis=1)
+            gdf.at[idx, field] = valid_values[np.argmin(dists)]
 
-#     print(f"Filled null values for field: {field}")
+    print(f"Filled null values for field: {field}")
 
-#     return gdf
+    return gdf
 
 
 # def fill_nulls_nearest_euclidean(shapefile, output_shapefile):
