@@ -1,0 +1,23 @@
+# Core scientific stack
+numpy
+pandas
+scipy
+matplotlib
+
+# Geospatial
+geopandas
+shapely
+rasterio
+
+# Spatial statistics (used in src/05_spatial_analysis)
+libpysal
+esda
+mapclassify
+
+# Modeling
+scikit-learn
+scikit-optimize
+joblib
+
+# Parallelism (used for grid/point-level factor extraction and prediction)
+dask[distributed]
