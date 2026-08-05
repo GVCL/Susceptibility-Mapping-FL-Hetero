@@ -11,20 +11,6 @@ __pycache__/
 venv/
 env/
 
-# Data and generated outputs (see README for expected local layout)
-data/
-outputs/
-shapefiles/
-models/
-*.tif
-*.tiff
-*.shp
-*.shx
-*.dbf
-*.prj
-*.cpg
-*.gpkg
-
 # Large or paper-specific reference material (kept locally, not published)
 docs/*.pdf
 
