@@ -94,14 +94,8 @@ naming) handled consistently through configuration.
 │   ├── postprocessing/
 │   ├── evaluation/
 │   └── utils/
-├── tests/                     # pytest suite for the pipeline's pure/reusable functions
 ├── README.md
-├── REFACTORING_REPORT.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md
-├── LICENSE
-├── requirements.txt, requirements-dev.txt
-└── pyproject.toml
+├── requirements.txt
 ```
 
 Below is why each folder exists, what belongs inside it, and which scripts
@@ -916,7 +910,3 @@ XGBoost, and Dask.
 - Add integration tests that exercise a full stage against small synthetic
   raster/vector fixtures.
 - Support non-interactive (fully batch) execution for CI or scheduled runs.
-
-See [`REFACTORING_REPORT.md`](REFACTORING_REPORT.md) for a full account of
-the engineering work that shaped this repository, including known
-technical debt intentionally left in place.
